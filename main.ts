@@ -193,18 +193,18 @@ function drawCard(cx, cy, cardW, cardH, item, headSize, bodySize, bodyLines = 3)
   fillRect(cx, cy, 6, cardH, item.color);
   const tx = cx + 20, tw = cardW - 34;
   drawText(tx, cy + 28, item.tag, FONTS.sansBold, 15.5, item.color, 1.5);
-  const headEnd = drawFitPara(tx, cy + 57, item.head, FONTS.sansBold, headSize, headSize - 4, INK, tw, 1.22, 2);
-  drawFitPara(tx, headEnd + 29, item.body, FONTS.sans, bodySize, bodySize - 2.5, INK, tw, 1.28, bodyLines);
+  const headEnd = drawFitPara(tx, cy + 55, item.head, FONTS.sansBold, headSize, headSize - 4, INK, tw, 1.18, 2);
+  drawFitPara(tx, headEnd + 23, item.body, FONTS.sans, bodySize, bodySize - 2.5, INK, tw, 1.24, bodyLines);
 }
 
-const gridY = 420, cardW = (CW - 18) / 2, cardH = 166, gapX = 18, gapY = 12;
+const gridY = 420, cardW = (CW - 18) / 2, cardH = 172, gapX = 18, gapY = 6;
 for (let i = 0; i < cards.length; i++) {
   drawCard(M + (i % 2) * (cardW + gapX), gridY + Math.floor(i / 2) * (cardH + gapY), cardW, cardH, cards[i], 22, 19);
 }
 
 // ---------------------------------------------------------------- wide row: markets & business
 
-const wideY = gridY + 2 * cardH + gapY + 16; // 780
+const wideY = gridY + 2 * cardH + gapY + 16; // 786
 const wide = [
   { tag: 'BUSINESS', color: BROWN, head: 'SAP TO CUT 10,000 JOBS AS IT BETS ON AI',
     body: 'Bloomberg: SAP is preparing to cut at least 10,000 jobs in an AI-driven restructuring.' },
@@ -212,12 +212,12 @@ const wide = [
     body: 'Rose about 11% to $91.88 in the shortened Black Friday session, back above the $83 IPO price.' },
 ];
 for (let i = 0; i < wide.length; i++) {
-  drawCard(M + i * (cardW + gapX), wideY, cardW, 124, wide[i], 20, 17.5, 2);
+  drawCard(M + i * (cardW + gapX), wideY, cardW, 132, wide[i], 19.5, 17, 2);
 }
 
 // ---------------------------------------------------------------- also in the news
 
-const alsoHeadY = wideY + 124 + 34; // 938
+const alsoHeadY = wideY + 132 + 20; // 938
 drawText(M, alsoHeadY, 'ALSO IN THE NEWS', FONTS.sansBold, 18, INK, 2);
 const footNote = 'ONE-PAGE SUMMARY \u00B7 AS REPORTED THAT DAY';
 drawText(W - M - textWidth(FONTS.sans, footNote, 13.5), alsoHeadY, footNote, FONTS.sans, 13.5, MUTED);
